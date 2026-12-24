@@ -1,44 +1,21 @@
-<div align="center">
+<p align="center"><img src="docs/images/cover.png" alt="B-roll Library" width="100%" /></p>
 
-# 🎬 B-roll Library
+# B-roll Library
 
-**Find a clip. Save it once. Reuse it across projects.**
+![Codex skill](https://img.shields.io/badge/Codex%20skill-245B79?style=flat-square) ![Local library](https://img.shields.io/badge/Local%20library-594495?style=flat-square) ![Video editing](https://img.shields.io/badge/Video%20editing-106554?style=flat-square)
 
-A Codex skill for sourcing B-roll during video creation and editing, with one persistent footage library and two approved sources.
+Already found the perfect shot for an earlier edit? This Codex skill looks through your saved footage before it checks PlayPhrase or Clip Cafe. It records where each new clip came from so you can find it again.
 
-[Workflow](#how-it-works) · [Installation](#installation) · [Usage](#usage) · [Sources](#footage-sources)
-
-</div>
-
----
-
-## Overview
-
-B-roll Library gives Codex a consistent way to find supplemental footage for your videos. It searches your saved clips first, downloads suitable missing footage from **PlayPhrase** or **Clip Cafe**, and keeps new clips in the same **B-rolls** folder for future projects.
-
-The library grows through real editing work: each download serves the current video and becomes available for later edits.
+[Install](#installation) · [Try a search](#usage) · [Library records](#library-records) · [Skill instructions](SKILL.md)
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A[Video needs B-roll] --> B[Search the saved library]
-    B --> C{Suitable clip available?}
-    C -- Yes --> D[Reuse the saved clip]
-    C -- No --> E[Search PlayPhrase and Clip Cafe]
-    E --> F[Download suitable footage]
-    F --> G[Save in the same B-rolls folder]
-    G --> H[Record source and clip details]
-    D --> I[Use the clip in the video]
-    H --> I
-```
-
-- **Library first:** Search existing filenames and metadata, then inspect promising clips for visual fit.
-- **One persistent folder:** Create `B-rolls` with the first download and reuse that location across projects.
-- **Focused sourcing:** Find footage that matches the subject, action, mood, orientation, duration, and quality of the edit.
-- **Fewer duplicates:** Check source IDs, URLs, or file hashes before downloading the same clip again.
-- **Searchable records:** Keep clip details and source information alongside the library.
-- **Reusable originals:** Retain library files when creating editor-specific copies or proxies.
+| Step | What Codex checks |
+| --- | --- |
+| 01 / Describe the shot | What should happen on screen? How long is the gap? Is the cut vertical or horizontal? |
+| 02 / Search locally | Match filenames and index entries, then inspect the clips for framing and action. |
+| 03 / Fill a gap | Check the two approved sources. Match the source ID or file hash before saving another copy. |
+| 04 / Reuse | Record the source and permissions. Keep the original in `B-rolls` when the editor needs a proxy. |
 
 ## Footage sources
 
@@ -56,50 +33,36 @@ Copy this repository into a folder named `b-roll-library` inside your Codex skil
 For a default Windows setup, run this in PowerShell:
 
 ```powershell
-git clone https://github.com/Vampire883/b-roll-library.git "$env:USERPROFILE\.codex\skills\b-roll-library"
+git clone https://github.com/techdev-haris/b-roll-library.git "$env:USERPROFILE\.codex\skills\b-roll-library"
 ```
 
-The installed structure should look like this:
+On macOS or Linux with the default Codex directory:
 
-```text
-b-roll-library/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-└── README.md
+```sh
+git clone https://github.com/techdev-haris/b-roll-library.git "$HOME/.codex/skills/b-roll-library"
 ```
 
-Start a new Codex session after installation so the skill can be discovered.
+Start a new Codex session. The installed folder should contain `SKILL.md` and `agents/openai.yaml` directly under `b-roll-library/`.
 
 ## First-time setup
 
-Choose the persistent destination for your footage, for example:
-
-```text
-D:\B-rolls
-```
-
-Tell Codex your chosen location before the first download. The skill records that destination in its local settings and creates the folder when footage is first needed. Installing the skill alone does not create or populate a footage library.
-
-**Current configuration:** PlayPhrase and Clip Cafe are already selected. The library location is chosen by each user.
-
-Keep personal storage paths in your local installation when sharing or contributing to this repository.
+Choose one persistent `B-rolls` folder and tell Codex its location. The skill creates the folder on the first download. Keep personal paths in your installed copy of `SKILL.md`. If you update the skill, check the local setting before you replace that file.
 
 ## Usage
 
-The skill is available for automatic selection when a video creation or editing task needs B-roll. You can also invoke it explicitly:
+Try a search that only reads your library:
 
 ```text
-Use $b-roll-library to find B-roll for this video.
-Search my saved library first, then download suitable missing clips.
+Use $b-roll-library to find a two-second close-up of a train leaving a station.
+The edit is vertical. Search my saved footage only and show me the best match.
 ```
 
-Example editing request:
+For a missing shot:
 
 ```text
-Edit this 60-second video and add B-roll where it supports the narration.
-Use D:\B-rolls as my persistent library. Reuse suitable saved clips
-before searching PlayPhrase and Clip Cafe.
+Use $b-roll-library for the gap at 00:12. I need a person opening a notebook.
+Check my library first. If the shot is missing, show me source links and
+usage terms from PlayPhrase or Clip Cafe before downloading anything.
 ```
 
 Roman Urdu example:
@@ -139,4 +102,4 @@ Downloads follow the websites' supported methods and access requirements. Movie 
 
 ## Contributing
 
-Suggestions and focused improvements are welcome through issues or pull requests. Keep the core workflow intact: **search the library first, source missing footage from the approved websites, and save it to the same persistent folder.**
+[Describe a missed match or propose a workflow change](CONTRIBUTING.md). Use sample filenames and leave personal storage locations out of the report.
